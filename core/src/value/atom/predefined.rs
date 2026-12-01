@@ -420,6 +420,10 @@ pub enum PredefinedAtom {
     SymbolSpecies = qjs::JS_ATOM_Symbol_species as u32,
     /// "Symbol.unscopables"
     SymbolUnscopables = qjs::JS_ATOM_Symbol_unscopables as u32,
+    /// "Symbol.dispose"
+    SymbolDispose = qjs::JS_ATOM_Symbol_dispose as u32,
+    /// "Symbol.asyncDispose"
+    SymbolAsyncDispose = qjs::JS_ATOM_Symbol_asyncDispose as u32,
 }
 
 impl PredefinedAtom {
@@ -438,6 +442,8 @@ impl PredefinedAtom {
                 | PredefinedAtom::SymbolHasInstance
                 | PredefinedAtom::SymbolSpecies
                 | PredefinedAtom::SymbolUnscopables
+                | PredefinedAtom::SymbolDispose
+                | PredefinedAtom::SymbolAsyncDispose
         )
     }
 
@@ -649,6 +655,8 @@ impl PredefinedAtom {
             PredefinedAtom::SymbolHasInstance => "Symbol.hasInstance",
             PredefinedAtom::SymbolSpecies => "Symbol.species",
             PredefinedAtom::SymbolUnscopables => "Symbol.unscopables",
+            PredefinedAtom::SymbolDispose => "Symbol.dispose",
+            PredefinedAtom::SymbolAsyncDispose => "Symbol.asyncDispose",
         }
     }
 }
@@ -862,6 +870,8 @@ mod test {
             PredefinedAtom::SymbolHasInstance,
             PredefinedAtom::SymbolSpecies,
             PredefinedAtom::SymbolUnscopables,
+            PredefinedAtom::SymbolDispose,
+            PredefinedAtom::SymbolAsyncDispose,
         ];
 
         let rt = Runtime::new().unwrap();

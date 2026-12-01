@@ -96,6 +96,10 @@ impl_symbols! {
     unscopables => JS_ATOM_Symbol_unscopables
     /// returns the symbol for `asyncIterator`
     async_iterator => JS_ATOM_Symbol_asyncIterator
+    /// returns the symbol for `dispose`
+    dispose => JS_ATOM_Symbol_dispose
+    /// returns the symbol for `asyncDispose`
+    async_dispose => JS_ATOM_Symbol_asyncDispose
 }
 
 #[cfg(test)]
@@ -164,6 +168,27 @@ mod test {
             // Should also match Symbol.for() from JS
             let c: Symbol<'_> = ctx.eval("Symbol.for('shared')").unwrap();
             assert_eq!(a, c);
+        });
+    }
+
+    #[test]
+    fn well_known_dispose_matches_javascript() {
+        test_with(|ctx| {
+            let dispose: Symbol<'_> = ctx.eval("Symbol.dispose").unwrap();
+            let async_dispose: Symbol<'_> = ctx.eval("Symbol.asyncDispose").unwrap();
+            assert_eq!(Symbol::dispose(ctx.clone()), dispose);
+            assert_eq!(Symbol::async_dispose(ctx.clone()), async_dispose);
+            assert_ne!(dispose, async_dispose);
+            assert!(atom::PredefinedAtom::SymbolDispose.is_symbol());
+            assert!(atom::PredefinedAtom::SymbolAsyncDispose.is_symbol());
+            assert_eq!(
+                atom::PredefinedAtom::SymbolDispose.to_str(),
+                "Symbol.dispose"
+            );
+            assert_eq!(
+                atom::PredefinedAtom::SymbolAsyncDispose.to_str(),
+                "Symbol.asyncDispose"
+            );
         });
     }
 }
